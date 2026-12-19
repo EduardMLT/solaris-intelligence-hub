@@ -5,8 +5,14 @@
 # Dependencies
 node_modules/
 
+# Local npm configuration (may contain credentials)
+.npmrc
+
 # npm cache
 .npm/
+
+# Vite cache
+.vite/
 
 # Build artifacts
 dist/
