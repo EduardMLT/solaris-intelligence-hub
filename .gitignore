@@ -1,0 +1,62 @@
+# ==========================================
+# Solaris Intelligence Hub
+# ==========================================
+
+# Dependencies
+node_modules/
+
+# npm cache
+.npm/
+
+# Build artifacts
+dist/
+build/
+
+# Test results and coverage
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private keys and local credentials
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Temporary files and caches
+.cache/
+.tmp/
+tmp/
+*.tmp
+*.tsbuildinfo
+
+# Visual Studio Code
+.vscode/*
+!.vscode/extensions.json
+
+# Other IDEs
+.idea/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Editor temporary files
+*.swp
+*.swo
+*~
