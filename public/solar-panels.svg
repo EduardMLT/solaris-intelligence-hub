@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#c5e1f3"/>
+      <stop offset=".75" stop-color="#fff3cf"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="44" patternUnits="userSpaceOnUse">
+      <rect width="64" height="44" rx="4" fill="#30557b" stroke="#c5e1f3" stroke-width="2"/>
+      <path d="M32 0v44M0 22h64" stroke="#779bb9"/>
+    </pattern>
+    <g id="array">
+      <path d="M60 160v60m220-60v60" stroke="#314557" stroke-width="16"/>
+      <g transform="skewX(-27)">
+        <rect width="384" height="176" y="9" fill="#213b58"/>
+        <rect width="384" height="176" fill="url(#grid)" stroke="#fff" stroke-width="5"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="555" cy="151" r="110" fill="#fff9cd" opacity=".55"/>
+  <circle cx="555" cy="151" r="84" fill="#ffbd30"/>
+  <path d="M0 262Q180 134 398 238T800 169V450H0" fill="#91b6b5"/>
+  <path d="M0 303Q156 212 360 299T800 238V450H0" fill="#497b80"/>
+  <path d="M0 395Q364 314 800 367V450H0" fill="#285564"/>
+  <use href="#array" transform="translate(551 267) scale(.64)"/>
+  <use href="#array" transform="translate(128 201)"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="11.5" fill="#ffb400"/>
+  <g stroke="#ffb400" stroke-width="3.7" stroke-linecap="round">
+    <path id="rays" d="M24 2v5m0 34v5M2 24h5m34 0h5"/>
+    <use href="#rays" transform="rotate(22.5 24 24)"/>
+    <use href="#rays" transform="rotate(45 24 24)"/>
+    <use href="#rays" transform="rotate(67.5 24 24)"/>
+  </g>
+</svg>

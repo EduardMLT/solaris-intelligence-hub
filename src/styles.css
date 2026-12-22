@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", Arial, sans-serif;
+}
+
+body {
+  @apply bg-[#f6f7f9] font-sans font-medium text-[#18202c] antialiased;
+}
+
+.page-width {
+  @apply mx-auto w-full max-w-[1296px] px-4 sm:px-6 lg:px-9 xl:px-12;
+}
+
+.notice {
+  @apply flex min-h-72 flex-col items-center justify-center gap-5 text-center text-lg font-semibold;
+}
