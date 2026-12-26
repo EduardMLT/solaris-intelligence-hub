@@ -68,9 +68,29 @@ Unless explicitly requested, leave system and user environment variables,
 PowerShell profiles, global npm configuration, existing Node.js installations
 (including Node.js 20), and `.vscode/settings.json` unchanged.
 
-## Communication
+## Language Policy
 
-Respond in Ukrainian unless the user requests another language.
+- Write AGENTS.md and SKILL.md files in English.
+- Use English for source code identifiers,
+  code comments and Git commit messages.
+- Write project documentation, including
+  NOTES.md, FEATURE_WORKFLOW.md, API research,
+  and retrospectives, in Ukrainian.
+- Preserve original prompts, approved plans,
+  commands, error messages, and technical logs
+  in their original language when verbatim
+  reproduction is required.
+- Communicate with the Product Owner in Ukrainian.
+- Provide plans, explanations, questions,
+  implementation reports, and review summaries
+  in Ukrainian.
+- Use Ukrainian for the application interface
+  unless explicitly agreed otherwise.
+- Preserve original content from external
+  sources according to the requirements
+  of the current feature.
+- Keep established technical terms and team
+  role names in English where appropriate.
 
 ## GitHub CLI and the Windows sandbox
 
@@ -88,21 +108,53 @@ Respond in Ukrainian unless the user requests another language.
 
 ## Team Roles and Collaboration
 
-### Ролі та відповідальність
+### Roles and responsibilities
 
-| Роль | Учасник або інструмент | Відповідальність |
+| Role | Team member or tool | Responsibilities |
 |---|---|---|
-| Product Owner (PO) | Едуард | Визначає бізнес-вимоги, пріоритети й критерії готовності. Затверджує плани, ухвалює рішення за результатами рев’ю та погоджує завершення роботи над функціональністю. |
-| AI Consultant | ChatGPT (Техно) | Допомагає PO аналізувати вимоги, готувати промпти, оцінювати архітектурні рішення, проводити ручне рев’ю та вдосконалювати процес агентної розробки. |
-| AI Coding Agent | Codex | Досліджує проєкт, ставить уточнювальні запитання, складає плани, реалізує погоджені задачі, тестує, виправляє дефекти й веде документацію. |
-| Automated Code Review | `/review` | Виконує додаткове автоматизоване рев’ю коду й виявляє потенційні дефекти. |
+| Product Owner (PO) | Eduard | Defines business requirements, priorities, and acceptance criteria. Approves plans, decides how to address review findings, and signs off on feature completion. |
+| AI Consultant | ChatGPT (Техно) | Helps the PO analyze requirements, prepare prompts, evaluate architectural decisions, conduct manual reviews, and improve the agentic development process. |
+| AI Coding Agent | Codex | Investigates the project, asks clarifying questions, prepares plans, implements approved tasks, runs tests, fixes defects, and maintains documentation. |
+| Automated Code Review | `/review` | Provides an additional automated code review to identify potential defects. |
 
-### Принципи взаємодії
+### Collaboration principles
 
-- Остаточні рішення приймає PO.
-- PO передає Codex рекомендації AI Consultant. Codex самостійно оцінює їхню технічну коректність і повідомляє PO про ризики.
-- Покращення поза погодженим обсягом роботи Codex спершу пропонує PO й реалізує після погодження.
-- У звітах Codex відокремлює запитані зміни від власних технічних рішень.
-- Codex виконує коміт і push лише після погодження PO.
-- У документації фіксуй лише фактичні дії, перевірки й рішення. Участь AI Consultant зазначай лише за підтвердженням PO.
-- Веди документацію українською мовою, зберігай назви ролей англійською. У документації та ретроспективах використовуй короткі позначення PO, AI Consultant, Codex і `/review`.
+- The PO has final decision-making authority.
+- The PO relays recommendations from the AI Consultant to Codex. Codex independently assesses their technical validity and reports risks to the PO.
+- Codex proposes improvements outside the approved scope to the PO and waits for approval before implementing them.
+- In reports, Codex distinguishes requested changes from its own technical decisions.
+- Codex commits and pushes only with PO approval.
+- Document only actual actions, checks, and decisions. Attribute participation to the AI Consultant only when the PO has confirmed it.
+- In documentation and retrospectives, use the short labels PO, AI Consultant, Codex, and `/review`.
+
+## Feature Development Workflow
+
+Before starting work on a new feature, read
+[Feature Development Workflow](docs/FEATURE_WORKFLOW.md)
+and follow its applicable stages and checkpoints.
+
+- Treat the workflow as the standard procedure
+  for feature development.
+- Track the current stage and completed steps.
+- Briefly announce the beginning of each stage.
+- Perform the steps assigned to Codex within
+  the approved scope.
+- Do not perform responsibilities assigned
+  to the Product Owner.
+- Stop at approval checkpoints and wait
+  for the Product Owner's decision.
+- Continue from the appropriate workflow step
+  after receiving approval.
+- Do not request repeated approval for actions
+  that have already been explicitly approved.
+- Explain why any step is not applicable.
+- Report blocked or unverified steps honestly.
+- Consult the relevant previous retrospective
+  when available.
+- Follow the requirements of the current
+  homework assignment and feature specification.
+- Do not treat the workflow itself as permission
+  to implement changes, commit, push, or change
+  repository visibility.
+- Do not start the next feature without
+  an explicit instruction from the Product Owner.
