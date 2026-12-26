@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { fetchNews } from './api'
 import { NewsCard } from './NewsCard'
 import type { NewsItem } from './news'
@@ -11,6 +11,8 @@ type CatalogState =
 export function Catalog() {
   const [state, setState] = useState<CatalogState>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
+  const [query, setQuery] = useState('')
+  const searchInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -32,6 +34,11 @@ export function Catalog() {
   function retry() {
     setState({ status: 'loading' })
     setAttempt(previous => previous + 1)
+  }
+
+  function clearSearch() {
+    setQuery('')
+    searchInput.current?.focus()
   }
 
   if (state.status === 'loading') {
@@ -59,9 +66,50 @@ export function Catalog() {
     return <p className="notice" role="status">Наразі новин немає</p>
   }
 
+  const term = query.trim().toLowerCase()
+  const visibleItems = term
+    ? state.items.filter(item =>
+        item.title.toLowerCase().includes(term) || item.source.toLowerCase().includes(term)
+      )
+    : state.items
+
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {state.items.map(item => <NewsCard key={item.key} item={item} />)}
-    </div>
+    <>
+      <div role="search" className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
+        <div className="relative w-full sm:min-w-0 sm:max-w-2xl sm:flex-1">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="2" strokeLinecap="round"
+            className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-slate-500">
+            <circle cx="10.5" cy="10.5" r="7" />
+            <path d="m16 16 5 5" />
+          </svg>
+          <input
+            ref={searchInput}
+            type="search"
+            aria-label="Пошук за заголовком або джерелом"
+            placeholder="Пошук за заголовком або джерелом"
+            value={query}
+            onChange={event => setQuery(event.target.value)}
+            className="h-12 w-full rounded-xl border border-slate-300 bg-white pr-3 pl-11 text-base placeholder:text-sm placeholder:text-slate-600 focus:outline-2 focus:outline-offset-2 focus:outline-amber-600 [&::-webkit-search-cancel-button]:hidden"
+          />
+        </div>
+        <p role="status" className="text-sm font-semibold text-[#576373] sm:order-last sm:ml-auto">
+          {term
+            ? `Знайдено ${visibleItems.length} із ${state.items.length}`
+            : `Усього новин — ${state.items.length}`}
+        </p>
+        <button type="button" onClick={clearSearch} disabled={!query}
+          className="h-12 cursor-pointer rounded-xl bg-amber-400 px-5 font-bold enabled:hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-default disabled:bg-slate-200 disabled:text-slate-600">
+          Очистити
+        </button>
+      </div>
+      {visibleItems.length === 0
+        ? <p className="notice">За вашим запитом нічого не знайдено</p>
+        : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleItems.map(item => <NewsCard key={item.key} item={item} />)}
+          </div>
+        )}
+    </>
   )
 }
