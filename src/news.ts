@@ -8,6 +8,7 @@ export interface WordPressPost {
   id?: number | null
   link?: string | null
   title?: { rendered?: unknown } | null
+  excerpt?: { rendered?: unknown } | null
   date_gmt?: unknown
   _embedded?: { 'wp:featuredmedia'?: FeaturedMedia[] }
 }
@@ -16,13 +17,15 @@ export interface NewsItem {
   readonly key: string
   id: number | null
   title: string
+  description: string
+  articleUrl?: string
   date: Date | null
   imageUrl?: string
   imageAlt: string
   source: string
 }
 
-function plainText(value: unknown): string {
+function plainText(value: unknown, { separateParagraphs = false } = {}): string {
   if (typeof value !== 'string') return ''
 
   // Parse WordPress entities and markup in an inert fragment. Only text reaches React.
@@ -30,7 +33,16 @@ function plainText(value: unknown): string {
   template.innerHTML = value
   template.content.querySelectorAll('script, style').forEach(node => node.remove())
   template.content.querySelectorAll('br').forEach(node => node.replaceWith(' '))
-  const text = template.content.textContent?.trim() ?? ''
+  if (separateParagraphs) {
+    const blocks = 'address, article, aside, blockquote, div, dl, dt, dd, figure, figcaption, footer, ' +
+      'h1, h2, h3, h4, h5, h6, header, hr, li, main, nav, ol, p, pre, section, table, tr, td, th, ul'
+    template.content.querySelectorAll(blocks).forEach(block => {
+      block.before(' ')
+      block.after(' ')
+    })
+  }
+  const rawText = template.content.textContent ?? ''
+  const text = separateParagraphs ? rawText.replace(/\s+/g, ' ').trim() : rawText.trim()
   return /^(null|undefined|invalid date)$/i.test(text) || !/[^\s\p{Cf}]/u.test(text) ? '' : text
 }
 
@@ -45,8 +57,9 @@ function publicationDate(value: unknown): Date | null {
   return date
 }
 
-function imageUrl(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined
+function webUrl(value: unknown): string | undefined {
+  if (typeof value !== 'string' || !/^https?:\/\/[^/\s]/i.test(value.trim())) return
+  return URL.canParse(value) ? value.trim() : undefined
 }
 
 function normalizePost(post: WordPressPost) {
@@ -55,8 +68,10 @@ function normalizePost(post: WordPressPost) {
     id: typeof post.id === 'number' && Number.isSafeInteger(post.id) && post.id > 0 ? post.id : null,
     link: typeof post.link === 'string' ? post.link.trim() : '',
     title: plainText(post.title?.rendered),
+    description: plainText(post.excerpt?.rendered, { separateParagraphs: true }),
+    articleUrl: webUrl(post.link),
     date: publicationDate(post.date_gmt),
-    imageUrl: imageUrl(media?.media_details?.sizes?.large?.source_url) ?? imageUrl(media?.source_url),
+    imageUrl: webUrl(media?.media_details?.sizes?.large?.source_url) ?? webUrl(media?.source_url),
     imageAlt: plainText(media?.alt_text),
     source: 'Solar Power World',
   }

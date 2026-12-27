@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { fetchNews } from './api'
 import { NewsCard } from './NewsCard'
+import { NewsDetails } from './NewsDetails'
 import type { NewsItem } from './news'
 
 type CatalogState =
@@ -12,6 +13,7 @@ export function Catalog() {
   const [state, setState] = useState<CatalogState>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
   const [query, setQuery] = useState('')
+  const [selection, setSelection] = useState<{ item: NewsItem; trigger: HTMLButtonElement } | null>(null)
   const searchInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -107,9 +109,17 @@ export function Catalog() {
         ? <p className="notice">За вашим запитом нічого не знайдено</p>
         : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleItems.map(item => <NewsCard key={item.key} item={item} />)}
+            {visibleItems.map(item => (
+              <NewsCard key={item.key} item={item} onOpen={trigger => setSelection({ item, trigger })} />
+            ))}
           </div>
         )}
+      {selection && (
+        <NewsDetails item={selection.item} onClose={() => {
+          selection.trigger.focus({ preventScroll: true })
+          setSelection(null)
+        }} />
+      )}
     </>
   )
 }
