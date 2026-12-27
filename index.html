@@ -2,6 +2,19 @@
 <html lang="uk">
   <head>
     <meta charset="UTF-8" />
+    <style>
+      :root { color-scheme: light; background: #f6f7f9; }
+      :root[data-theme="dark"] { color-scheme: dark; background: #101b2c; }
+    </style>
+    <script>
+      let theme = 'light'
+      try {
+        if (localStorage.getItem('solaris-theme') === 'dark') theme = 'dark'
+      } catch {
+        // Storage may be blocked by the browser.
+      }
+      document.documentElement.dataset.theme = theme
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/sun.svg" />
     <title>Новини сонячної енергетики — Solaris Intelligence Hub</title>

@@ -4,8 +4,40 @@
   --font-sans: "Manrope Variable", Arial, sans-serif;
 }
 
+@theme inline {
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-secondary: var(--secondary);
+  --color-control: var(--control);
+  --color-divider: var(--divider);
+}
+
+:root {
+  --surface: #fff;
+  --muted: #e2e8f0;
+  --secondary: #576373;
+  --control: #758195;
+  --divider: #dfe3e9;
+  --focus: #994600;
+  color: #18202c;
+}
+
+:root[data-theme="dark"] {
+  --surface: #1c2b40;
+  --muted: #33465d;
+  --secondary: #c1ccda;
+  --control: #95a7bf;
+  --divider: #40546c;
+  --focus: #ffce58;
+  color: #f5f7fb;
+}
+
 body {
-  @apply bg-[#f6f7f9] font-sans font-medium text-[#18202c] antialiased;
+  @apply font-sans font-medium antialiased;
+}
+
+button:focus-visible, input:focus {
+  outline-color: var(--focus);
 }
 
 .page-width {
